@@ -28,6 +28,16 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    // Keep the mobile browser chrome in step with the theme: the
+    // theme-color meta in index.html defaults to the dark background.
+    const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+    const syncThemeColor = (isLight) => {
+        if (themeColorMeta) {
+            themeColorMeta.setAttribute('content', isLight ? '#f5efe5' : '#18092a');
+        }
+    };
+    syncThemeColor(storedTheme === 'light');
+
     // Without IntersectionObserver (old browsers, some embedded views)
     // constructing one throws and aborts the rest of this handler, so
     // the theme toggle, menu and other listeners below would never
@@ -332,6 +342,7 @@ document.addEventListener('DOMContentLoaded', () => {
             themeToggle.innerHTML = isLight
                 ? '<i class="fa-solid fa-moon"></i>'
                 : '<i class="fa-solid fa-sun"></i>';
+            syncThemeColor(isLight);
         });
     }
 
