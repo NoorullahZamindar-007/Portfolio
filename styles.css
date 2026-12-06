@@ -13,6 +13,18 @@
     font-family: 'Poppins', sans-serif; /* Default font */
 }
 
+/* The reset above strips the outline from every element, so keyboard
+   users tabbing through nav links, filters, toggles and buttons got no
+   visible focus indicator at all -- only the menu icon had one restored
+   (see #menu-icon:focus-visible). Put a visible ring back for keyboard
+   focus; mouse users never see it. --highlight-color follows the light
+   theme too, so the ring stays visible on both backgrounds. */
+:focus-visible {
+    outline: 2px solid var(--highlight-color);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
 /* Skip smooth scrolling for users who prefer reduced motion so anchor
    and programmatic scrolls jump instead of animating. */
 @media (prefers-reduced-motion: reduce) {
