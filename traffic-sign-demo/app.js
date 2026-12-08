@@ -86,7 +86,18 @@ function clearImage() {
 }
 
 function loadFromFile(file) {
-  if (!file || !file.type.startsWith("image/")) {
+  // Some browsers deliver an empty MIME type for a valid image (older
+  // Android browsers, files saved without a recognised type), so a
+  // bare type check rejected real JPEGs/PNGs. Fall back to the file
+  // extension when the type is empty; the img.onerror handler below
+  // still catches a genuinely unreadable file.
+  const IMAGE_EXTENSIONS = [".jpg", ".jpeg", ".png", ".gif", ".webp", ".bmp", ".avif"];
+  const looksLikeImage = file
+    ? (file.type
+      ? file.type.startsWith("image/")
+      : IMAGE_EXTENSIONS.some((ext) => file.name.toLowerCase().endsWith(ext)))
+    : false;
+  if (!looksLikeImage) {
     setStatus("Please choose an image file.");
     return;
   }
@@ -143,6 +154,10 @@ function loadFromUrl(url, label) {
 
 function predict() {
   if (!model || !currentImage) return;
+  // Snapshot the image: the classify runs inside a deferred callback,
+  // and swapping the photo in between used to classify the new image
+  // while the button/status still described the old one.
+  const img = currentImage;
   predictBtn.disabled = true;
   predictBtn.textContent = "Classifying…";
   setStatus("Running inference in your browser…");
@@ -150,7 +165,7 @@ function predict() {
   setTimeout(() => {
     try {
       const probs = tf.tidy(() => {
-        const tensor = tf.browser.fromPixels(currentImage)
+        const tensor = tf.browser.fromPixels(img)
           .resizeBilinear([IMAGE_SIZE, IMAGE_SIZE])
           .toFloat()
           .div(255.0)

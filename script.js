@@ -118,7 +118,10 @@ document.addEventListener('DOMContentLoaded', () => {
         sr.reveal('.right', { origin: 'right' })
     }
 
-    if (typeof Typed !== 'undefined' && rotatingRoleEl) {
+    // The typing animation is continuous motion, so skip it for
+    // reduced-motion users like the scroll-reveal above; the static
+    // "AI Engineer" text already in #rotating-role stays instead.
+    if (typeof Typed !== 'undefined' && rotatingRoleEl && !prefersReducedMotion) {
         new Typed('#rotating-role', {
             strings: [
                 "AI Engineer",
