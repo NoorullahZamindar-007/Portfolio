@@ -24,7 +24,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (storedTheme === 'light') {
         document.body.classList.add('light-theme');
         if (themeToggle) {
-            themeToggle.innerHTML = '<i class="fa-solid fa-moon"></i>';
+            themeToggle.innerHTML = '<i class="fa-solid fa-moon" aria-hidden="true"></i>';
+            // Mirror the restored theme in aria-pressed so screen reader
+            // users hear the toggle's state, not just its name.
+            themeToggle.setAttribute('aria-pressed', 'true');
         }
     }
 
@@ -343,8 +346,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 // it just won't persist to the next one.
             }
             themeToggle.innerHTML = isLight
-                ? '<i class="fa-solid fa-moon"></i>'
-                : '<i class="fa-solid fa-sun"></i>';
+                ? '<i class="fa-solid fa-moon" aria-hidden="true"></i>'
+                : '<i class="fa-solid fa-sun" aria-hidden="true"></i>';
+            themeToggle.setAttribute('aria-pressed', isLight ? 'true' : 'false');
             syncThemeColor(isLight);
         });
     }
