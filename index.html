@@ -46,8 +46,8 @@
   <header>
     <a href="#home" class="logo">Portfolio</a>
     <div class="header-actions">
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme">
-        <i class="fa-solid fa-sun"></i>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed="false">
+        <i class="fa-solid fa-sun" aria-hidden="true"></i>
       </button>
       <button class="menu-toggle" id="menu-icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-navigation">
         <i class="fas fa-bars" aria-hidden="true"></i>
@@ -971,6 +971,43 @@
             <div class="project-links">
               <a href="projects/noor-medium-v1.html"><i class="fa-solid fa-file-lines"></i> Project Page</a>
               <a href="https://huggingface.co/Noor-Khan/noor-medium-v1.0" target="_blank" rel="noopener"><i class="fa-solid fa-brain"></i> Hugging Face Model</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card" data-project-card data-project-category="ai data">
+        <button class="project-toggle" type="button" aria-expanded="false">
+          <div class="project-visual">
+            <img loading="lazy" decoding="async" src="images/projects/noor-math-tiny.svg" alt="Noor Math Tiny v1.0 preview" />
+            <div class="project-glow"></div>
+          </div>
+          <div class="project-header">
+            <div class="project-title-wrap">
+              <span class="project-type">Arithmetic Model</span>
+              <h3>Noor Math Tiny v1.0</h3>
+              <p class="project-summary">A small arithmetic model built from scratch — published on Hugging Face.</p>
+            </div>
+            <span class="project-arrow"><i class="fa-solid fa-plus"></i></span>
+          </div>
+        </button>
+        <div class="project-details">
+          <div class="project-details-inner">
+            <p class="project-description">Part of his 90-day model program: a small arithmetic model built from scratch, published on Hugging Face on 11 December 2026.</p>
+            <div class="project-meta-grid">
+              <div><span>Role</span><p>ML Developer</p></div>
+              <div><span>Duration</span><p>Model development project</p></div>
+              <div><span>Outcome</span><p>Published on Hugging Face — test exact-match 0.88975 (addition 0.999, subtraction 0.998, multiplication 0.646, division 0.916)</p></div>
+            </div>
+            <div class="project-tags">
+              <span>Arithmetic</span>
+              <span>From Scratch</span>
+              <span>Small Model</span>
+              <span>Hugging Face</span>
+            </div>
+            <div class="project-links">
+              <a href="projects/noor-math-tiny-v1.html"><i class="fa-solid fa-file-lines"></i> Project Page</a>
+              <a href="https://huggingface.co/Noor-Khan/noor-math-tiny-v1.0" target="_blank" rel="noopener"><i class="fa-solid fa-brain"></i> Hugging Face Model</a>
             </div>
           </div>
         </div>
