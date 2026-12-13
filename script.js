@@ -47,17 +47,27 @@ document.addEventListener('DOMContentLoaded', () => {
     // attach. Guard it and leave content visible instead.
     const supportsIntersectionObserver = typeof IntersectionObserver !== 'undefined';
 
-    // Nav Observer
+    // Nav Observer. Six sections have no nav link; clearing the
+    // highlight before checking for a match wiped it for whole
+    // stretches of the page. And threshold 0.5 can never fire for a
+    // section taller than twice the viewport, so long sections never
+    // highlighted at all: use a rootMargin band near the top of the
+    // viewport instead, so activation is position-based.
     const navObserver = supportsIntersectionObserver ? new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
-                navLinks.forEach(link => link.classList.remove('active'));
                 const id = entry.target.getAttribute('id');
                 const activeLink = document.querySelector(`header nav a[href="#${id}"]`);
-                if (activeLink) activeLink.classList.add('active');
+                if (!activeLink) return;
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    link.removeAttribute('aria-current');
+                });
+                activeLink.classList.add('active');
+                activeLink.setAttribute('aria-current', 'true');
             }
         });
-    }, { threshold: 0.5 }) : null;
+    }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 }) : null;
 
     if (navObserver) {
         sections.forEach(section => navObserver.observe(section));
