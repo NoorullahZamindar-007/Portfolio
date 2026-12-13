@@ -163,6 +163,11 @@ function predict() {
   setStatus("Running inference in your browser…");
   // Defer so the UI updates before the (fast) synchronous-ish predict.
   setTimeout(() => {
+    // The photo was swapped (or cleared) while this was deferred:
+    // showImage/clearImage already set the preview, results, status
+    // and button for the new state, so writing this image's result
+    // now would label the new preview with the old prediction.
+    if (currentImage !== img) return;
     try {
       const probs = tf.tidy(() => {
         const tensor = tf.browser.fromPixels(img)
