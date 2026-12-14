@@ -271,17 +271,23 @@ header {
 
 
 
-.hero h3 {
+/* Greeting/role lines are <p>, not <h3>: an <h3> before the <h1> (and
+   another skipping <h2> after it) broke the heading outline screen
+   readers navigate by. The two-class selectors outrank .hero p, whose
+   body-text size/margin must not shrink these lines. */
+.hero .hero-greeting,
+.hero .hero-role {
     font-size: 3.2rem;
     font-weight: 700;
+    margin-right: 0;
 }
 
 span{
     color: var(--main-color);
 }
 
-.hero h3:nth-of-type(2) {
-    margin-bottom: 2rem
+.hero .hero-role {
+    margin-bottom: 2rem;
 }
 
 .hero p {
@@ -1928,7 +1934,8 @@ section {
         font-size: 4.8rem;
     }
 
-    .hero h3 {
+    .hero .hero-greeting,
+    .hero .hero-role {
         font-size: 2.8rem;
     }
 
@@ -2107,7 +2114,8 @@ section {
         font-size: 4.2rem;
     }
 
-    .hero h3 {
+    .hero .hero-greeting,
+    .hero .hero-role {
         font-size: 2.4rem;
     }
 
