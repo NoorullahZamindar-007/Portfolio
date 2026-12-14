@@ -411,6 +411,9 @@ a {
   flex-shrink: 0;
 }
 
+/* Card titles are h2 (directly under the page h1 on projects.html);
+   h3 kept in the selector for any card nested under an h2 section. */
+.project-card h2,
 .project-card h3 {
   font-size: 2rem;
   margin: 1rem 0 0.9rem;
