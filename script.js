@@ -171,6 +171,18 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     };
 
+    // Collapsed details are hidden only by grid rows + overflow, so
+    // their links stayed keyboard-focusable (invisible focus) and
+    // screen-reader-readable despite aria-expanded="false". inert
+    // removes them from tab order and the accessibility tree while
+    // collapsed; set from JS so no-JS visitors keep access.
+    const syncDetailsInert = (card, selector, expanded) => {
+        const details = card.querySelector(selector);
+        if (details) {
+            details.inert = !expanded;
+        }
+    };
+
     const setSkillState = (card, expanded) => {
         const toggle = card.querySelector('.skill-toggle');
         // A card without its toggle must not throw here and take down
@@ -178,6 +190,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!toggle) return;
         card.classList.toggle('active', expanded);
         toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+        syncDetailsInert(card, '.skill-details', expanded);
 
         if (expanded) {
             animateSkillTags(card);
@@ -194,6 +207,10 @@ document.addEventListener('DOMContentLoaded', () => {
             skillCards.forEach((item) => setSkillState(item, false));
             setSkillState(card, !isActive);
         });
+    });
+
+    skillCards.forEach((card) => {
+        syncDetailsInert(card, '.skill-details', card.classList.contains('active'));
     });
 
     const initiallyActiveCard = document.querySelector('[data-skill-card].active');
@@ -219,6 +236,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!toggle) return;
         card.classList.toggle('active', expanded);
         toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+        syncDetailsInert(card, '.project-details', expanded);
 
         if (expanded) {
             animateProjectTags(card);
@@ -235,6 +253,10 @@ document.addEventListener('DOMContentLoaded', () => {
             projectCards.forEach((item) => setProjectState(item, false));
             setProjectState(card, !isActive);
         });
+    });
+
+    projectCards.forEach((card) => {
+        syncDetailsInert(card, '.project-details', card.classList.contains('active'));
     });
 
     const initiallyActiveProject = document.querySelector('[data-project-card].active');
