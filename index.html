@@ -34,7 +34,7 @@
   <noscript><style>.page-loader{display:none!important}</style></noscript>
 </head>
 <body>
-  <a class="skip-link" href="#home">Skip to main content</a>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <div class="page-loader" id="page-loader" aria-hidden="true">
     <div class="loader-mark"></div>
     <p>Loading portfolio...</p>
@@ -69,6 +69,11 @@
     </nav>
   </header>
 
+  <!-- Main landmark: the sections sat directly under <body>, so screen
+       readers had no main region to jump to and the skip link could only
+       target the hero section. tabindex="-1" lets the skip link move
+       focus here, not just scroll. -->
+  <main id="main-content" tabindex="-1">
   <section id="home" class="hero" data-animate="scale-up" tabindex="-1">
     <div class="hero-content left">
       <p class="hero-greeting">Hi,</p>
@@ -1678,6 +1683,7 @@
       </div>
     </div>
   </section>
+  </main>
 
   <footer class="site-footer">
     <div class="footer-content">
