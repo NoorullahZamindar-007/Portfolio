@@ -338,6 +338,18 @@ document.addEventListener('DOMContentLoaded', () => {
         navbar.querySelectorAll('a').forEach(navLink => {
             navLink.addEventListener('click', () => setMenuOpen(false));
         });
+
+        // Escape closes the open menu and returns focus to the toggle,
+        // the standard keyboard exit for a disclosure nav; without it a
+        // keyboard user who opened the menu had to tab through every
+        // link (or toggle it shut) to dismiss it. Guarded on the menu
+        // actually being open so Escape elsewhere on the page is untouched.
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && navbar.classList.contains('active')) {
+                setMenuOpen(false);
+                menuIcon.focus();
+            }
+        });
     }
 
     // Close menu on scroll. addEventListener (not window.onscroll) so
