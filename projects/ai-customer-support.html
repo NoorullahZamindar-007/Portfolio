@@ -25,7 +25,11 @@
         <a href="../index.html" class="chip-link"><i class="fa-solid fa-house"></i> Portfolio</a>
       </div>
     </header>
-    <section class="project-hero" id="main-content" tabindex="-1">
+    <!-- Main landmark (as on index.html): the skip link targets this
+         element, and screen readers get a main region to jump to.
+         tabindex="-1" lets the skip link move focus here, not just scroll. -->
+    <main id="main-content" tabindex="-1">
+    <section class="project-hero">
       <div class="hero-panel hero-copy">
         <span class="eyebrow">Support Automation</span>
         <h1>AI Customer Support</h1>
@@ -58,6 +62,7 @@
         </ul>
       </article>
     </section>
+    </main>
   </div>
 <script src="../project-pages.js"></script>
 </body>
