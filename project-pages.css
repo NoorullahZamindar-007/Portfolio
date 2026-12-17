@@ -302,7 +302,9 @@ a {
   filter: saturate(1.08) contrast(1.04);
 }
 
-.meta-card h3 {
+/* Meta-card titles are h2: they follow the page h1 directly, so h3
+   skipped a heading level. Same styling as before. */
+.meta-card h2 {
   font-size: 1.15rem;
   color: var(--accent);
   text-transform: uppercase;
