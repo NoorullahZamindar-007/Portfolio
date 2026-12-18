@@ -46,6 +46,18 @@ const resultsCard = document.getElementById("results");
 const resultsBody = document.getElementById("results-body");
 const dropzone = document.getElementById("dropzone");
 const fileInput = document.getElementById("file-input");
+const sampleFigures = document.querySelectorAll(".samples figure");
+
+// The selected sample is shown only by a border colour; mirror it in
+// aria-pressed so screen readers announce which sample is current,
+// and clear it through here so the visual and announced state can
+// never disagree.
+function clearSampleSelection() {
+  sampleFigures.forEach((fig) => {
+    fig.classList.remove("selected");
+    fig.setAttribute("aria-pressed", "false");
+  });
+}
 
 function setStatus(text) { statusEl.textContent = text; }
 
@@ -115,6 +127,9 @@ function loadFromFile(file) {
   const img = new Image();
   img.onload = () => {
     if (token !== loadToken) return; // a newer image was picked meanwhile
+    // The uploaded photo replaces any sample, so its highlight must
+    // not stay on: it claimed the sample was still the current image.
+    clearSampleSelection();
     showImage(img, "Photo ready — tap “Classify this sign”.");
   };
   img.onerror = () => {
@@ -123,6 +138,7 @@ function loadFromFile(file) {
       URL.revokeObjectURL(currentObjectUrl);
       currentObjectUrl = null;
     }
+    clearSampleSelection();
     clearImage();
     setStatus("Could not read that image. Try another file.");
   };
@@ -145,7 +161,7 @@ function loadFromUrl(url, label) {
   };
   img.onerror = () => {
     if (token !== loadToken) return;
-    document.querySelectorAll(".samples figure").forEach((f) => f.classList.remove("selected"));
+    clearSampleSelection();
     clearImage();
     setStatus("Could not load the sample image. Try uploading your own.");
   };
@@ -221,10 +237,11 @@ dropzone.addEventListener("drop", (e) => {
   dropzone.classList.remove("dragover");
   loadFromFile(e.dataTransfer.files[0]);
 });
-document.querySelectorAll(".samples figure").forEach((fig) => {
+sampleFigures.forEach((fig) => {
   const selectSample = () => {
-    document.querySelectorAll(".samples figure").forEach((f) => f.classList.remove("selected"));
+    clearSampleSelection();
     fig.classList.add("selected");
+    fig.setAttribute("aria-pressed", "true");
     loadFromUrl(fig.dataset.sample, "Sample loaded — tap “Classify this sign”.");
   };
   fig.addEventListener("click", selectSample);
