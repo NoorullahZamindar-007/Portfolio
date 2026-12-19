@@ -98,6 +98,12 @@ function clearImage() {
 }
 
 function loadFromFile(file) {
+  // Claim a load token up front, before validation: a rejected pick
+  // (not an image, too large) is still the user's latest action, so it
+  // must invalidate any image still decoding from an earlier pick.
+  // Otherwise that stale load finished afterwards and overwrote the
+  // rejection message, showing a photo the user had moved on from.
+  const token = ++loadToken;
   // Some browsers deliver an empty MIME type for a valid image (older
   // Android browsers, files saved without a recognised type), so a
   // bare type check rejected real JPEGs/PNGs. Fall back to the file
@@ -123,7 +129,6 @@ function loadFromFile(file) {
     URL.revokeObjectURL(currentObjectUrl);
     currentObjectUrl = null;
   }
-  const token = ++loadToken;
   const img = new Image();
   img.onload = () => {
     if (token !== loadToken) return; // a newer image was picked meanwhile
