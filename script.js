@@ -325,7 +325,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const setMenuOpen = (open) => {
         if (navbar) navbar.classList.toggle('active', open);
-        if (menuIconGlyph) menuIconGlyph.classList.toggle('fa-times', open);
+        // Swap the glyph, don't stack it: toggling only fa-times left
+        // fa-bars on the element too, so which icon showed depended on
+        // Font Awesome's internal stylesheet order, not on the state.
+        if (menuIconGlyph) {
+            menuIconGlyph.classList.toggle('fa-times', open);
+            menuIconGlyph.classList.toggle('fa-bars', !open);
+        }
         if (menuIcon) menuIcon.setAttribute('aria-expanded', open ? 'true' : 'false');
     };
 
