@@ -90,7 +90,14 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       const first = focusables[0];
       const last = focusables[focusables.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
+      // Clicking the dialog padding or the image itself blurs focus to
+      // <body>, outside the dialog: the wrap checks below never match
+      // then, and the next Tab escaped into the page behind the modal.
+      // Pull focus back inside instead.
+      if (!focusables.includes(document.activeElement)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      } else if (event.shiftKey && document.activeElement === first) {
         event.preventDefault();
         last.focus();
       } else if (!event.shiftKey && document.activeElement === last) {
