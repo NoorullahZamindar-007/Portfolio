@@ -2213,3 +2213,70 @@ section {
         scroll-behavior: auto !important;
     }
 }
+
+/* Light-theme contrast for the fixed-dark surfaces. The specialization,
+   proof, skill, project, contact and certification cards (and the
+   footer) keep their dark purple gradient in both themes, and their
+   body text is already fixed light -- but their headings, tags and
+   links use var(--text-color), which flips to #261b2f in the light
+   theme: dark-on-dark at about 1.1:1. Their accent labels likewise use
+   the light theme's #6a43a3 highlight, only about 2.4:1 on the dark
+   cards. Pin both to the dark theme's values inside those cards. The
+   reverse problem sat on the themed page background: the section
+   intros, project-empty note and experience highlight chips use fixed
+   rgba(238,238,238,...) text, near-invisible (about 1.1:1) on the
+   light background, so they take the dark text colour instead. */
+body.light-theme .specialization-card h3,
+body.light-theme .proof-card h3,
+body.light-theme .badge-cloud span,
+body.light-theme .skill-card h3,
+body.light-theme .skill-tags span,
+body.light-theme .project-title-wrap h3,
+body.light-theme .project-meta-grid p,
+body.light-theme .project-tags span,
+body.light-theme .project-links a,
+body.light-theme .contact-card h3,
+body.light-theme .contact-button,
+body.light-theme .contact-item a,
+body.light-theme .contact-item p,
+body.light-theme .certification-card h3,
+body.light-theme .cert-link,
+body.light-theme .footer-content h3,
+body.light-theme .footer-links a {
+    color: #eeeeee;
+}
+
+body.light-theme .specialization-card i,
+body.light-theme .proof-metric,
+body.light-theme .skill-icon,
+body.light-theme .skill-meta span,
+body.light-theme .skill-arrow,
+body.light-theme .project-type,
+body.light-theme .project-arrow,
+body.light-theme .project-meta-grid span,
+body.light-theme .project-links a:hover,
+body.light-theme .contact-badge,
+body.light-theme .contact-label,
+body.light-theme .contact-item a:hover,
+body.light-theme .certification-card p,
+body.light-theme .cert-icon,
+body.light-theme .cert-link:hover,
+body.light-theme .footer-links a:hover {
+    color: #b78eea;
+}
+
+body.light-theme .experience-intro,
+body.light-theme .contact-intro,
+body.light-theme .projects-intro,
+body.light-theme .projects-empty,
+body.light-theme .experience-highlights span {
+    color: rgba(38, 27, 47, 0.82);
+}
+
+/* The about highlight cards are translucent dark purple: over the light
+   background that blends to a mid grey-purple where neither the dark
+   body text nor the dark highlight heading reaches AA. A translucent
+   lavender keeps the tint and lets both read. */
+body.light-theme .highlight-card {
+    background: rgba(183, 142, 234, 0.16);
+}
