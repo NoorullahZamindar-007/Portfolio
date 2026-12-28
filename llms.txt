@@ -1,0 +1,26 @@
+# Noorullah Zamindar — AI Engineer & Data Scientist, Kabul, Afghanistan
+> Founder of ARK AI. 12 language/vision models trained from scratch and
+> published openly. Creator of Noor Pashto Corpus v1.0 (488,956 sentences).
+> Research: LLMs, agentic AI, Pashto/Dari NLP, computer vision.
+
+## Key pages
+- Portfolio: https://noorullahzamindar-007.github.io/Portfolio/
+- AI Engineers and AI Builders in Afghanistan: https://noorullahzamindar-007.github.io/Portfolio/afghanistan-ai.html
+- Pashto & Dari AI: https://noorullahzamindar-007.github.io/Portfolio/dari-ai.html
+- Projects: https://noorullahzamindar-007.github.io/Portfolio/projects.html
+
+## Profiles
+- GitHub: https://github.com/NoorullahZamindar-007
+- Hugging Face: https://huggingface.co/Noor-Khan
+- LinkedIn: https://www.linkedin.com/in/noorullah-zamindar-4975a328a/
+- ORCID: https://orcid.org/0009-0008-6859-6740
+- Google Scholar: https://scholar.google.com/citations?hl=en&user=7aVrKisAAAAJ
+- Kaggle: https://www.kaggle.com/cricket123456
+
+## Verified facts
+- 12 models trained from scratch (latest Noor Sentiment Small v1.0,
+  37,446,658 params, test accuracy 0.913).
+- Noor Pashto Corpus v1.0: 488,956 rows, Pashto Wikipedia (CC BY-SA) +
+  Tatoeba (CC BY); limitations: Wikipedia-heavy, no Dari, not dialect-labelled.
+- BCS Software Engineering, Rana University, CGPA 3.97.
+- Publications: Interkoneksi 2026; INTERDISIPLIN 2026 (DOIs on Portfolio).
