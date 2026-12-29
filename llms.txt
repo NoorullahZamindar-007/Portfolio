@@ -1,5 +1,5 @@
 # Noorullah Zamindar — AI Engineer & Data Scientist, Kabul, Afghanistan
-> Founder of ARK AI. 12 language/vision models trained from scratch and
+> Founder of ARK AI. 13 models trained from scratch and
 > published openly. Creator of Noor Pashto Corpus v1.0 (488,956 sentences).
 > Research: LLMs, agentic AI, Pashto/Dari NLP, computer vision.
 
@@ -18,8 +18,9 @@
 - Kaggle: https://www.kaggle.com/cricket123456
 
 ## Verified facts
-- 12 models trained from scratch (latest Noor Sentiment Small v1.0,
-  37,446,658 params, test accuracy 0.913).
+- 13 models trained from scratch (latest Noor Code Review Tiny v1.0,
+  2,598,150 params, 28 Dec 2026, original synthetic CC0 data;
+  synthetic test accuracy/F1 1.0000 — teaching benchmark, not production).
 - Noor Pashto Corpus v1.0: 488,956 rows, Pashto Wikipedia (CC BY-SA) +
   Tatoeba (CC BY); limitations: Wikipedia-heavy, no Dari, not dialect-labelled.
 - BCS Software Engineering, Rana University, CGPA 3.97.

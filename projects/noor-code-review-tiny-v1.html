@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noor Code Review Tiny v1.0 | Noorullah Zamindar</title>
+  <link rel="canonical" href="https://noorullahzamindar-007.github.io/Portfolio/projects/noor-code-review-tiny-v1.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Noor Code Review Tiny v1.0 by Noorullah Zamindar: a 2,598,150-parameter Transformer encoder trained from scratch to classify Python snippets into six code-review categories, published on Hugging Face on 28 December 2026. Synthetic teaching benchmark (original CC0 data), not a production code reviewer." />
+  <meta property="og:title" content="Noor Code Review Tiny v1.0 | Noorullah Zamindar" />
+  <meta property="og:description" content="Noor Code Review Tiny v1.0 by Noorullah Zamindar: a 2,598,150-parameter Transformer encoder trained from scratch to classify Python snippets into six code-review categories, published on Hugging Face on 28 December 2026. Synthetic teaching benchmark (original CC0 data), not a production code reviewer." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://noorullahzamindar-007.github.io/Portfolio/projects/noor-code-review-tiny-v1.html" />
+  <meta property="og:image" content="https://noorullahzamindar-007.github.io/Portfolio/images/profile-optimized.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Noor Code Review Tiny v1.0 | Noorullah Zamindar" />
+  <meta name="twitter:description" content="Noor Code Review Tiny v1.0 by Noorullah Zamindar: a 2,598,150-parameter Transformer encoder trained from scratch to classify Python snippets into six code-review categories, published on Hugging Face on 28 December 2026. Synthetic teaching benchmark (original CC0 data), not a production code reviewer." />
+  <meta name="twitter:image" content="https://noorullahzamindar-007.github.io/Portfolio/images/profile-optimized.jpg" />
+  <meta name="theme-color" content="#18092a" />
+  <link rel="icon" type="image/png" href="../images/favicon.png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="../project-pages.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="page-shell">
+    <header class="topbar">
+      <a href="../projects.html" class="brand">Projects</a>
+      <div class="topbar-links">
+        <a href="../projects.html" class="chip-link"><i class="fa-solid fa-arrow-left"></i> All Projects</a>
+        <a href="../index.html" class="chip-link"><i class="fa-solid fa-house"></i> Portfolio</a>
+      </div>
+    </header>
+    <main id="main-content" tabindex="-1">
+    <section class="project-hero">
+      <div class="hero-panel hero-copy">
+        <span class="eyebrow">Code Review Model</span>
+        <h1>Noor Code Review Tiny v1.0</h1>
+        <p>A 2,598,150-parameter Transformer encoder trained from scratch to predict the single most important review category of a short Python snippet — clean, logic_bug, security, performance, error_handling or readability. Published on Hugging Face on 28 December 2026 as Noorullah Zamindar's 13th from-scratch model and the first of the Noor Code Review series.</p>
+        <div class="action-row">
+          <a href="https://huggingface.co/Noor-Khan/noor-code-review-tiny-v1.0" target="_blank" rel="noopener" class="action-link"><i class="fa-solid fa-brain"></i> Hugging Face Model</a>
+          <a href="../index.html" class="action-link"><i class="fa-solid fa-house"></i> Portfolio</a>
+        </div>
+      </div>
+      <div class="hero-panel cover-image">
+        <img loading="lazy" decoding="async" src="../images/projects/noor-code-review-tiny.svg" alt="Noor Code Review Tiny v1.0 preview" />
+      </div>
+    </section>
+    <section class="section-grid">
+      <article class="hero-panel meta-card"><h2>Role</h2><p>ML Developer</p></article>
+      <article class="hero-panel meta-card"><h2>Delivery Type</h2><p>Model development project — part of the 90-day model program</p></article>
+      <article class="hero-panel meta-card"><h2>Outcome</h2><p>Published on Hugging Face on 28 December 2026 — synthetic held-out test accuracy 1.0000, macro-F1 1.0000.</p></article>
+    </section>
+    <section class="content-grid">
+      <article class="hero-panel content-card">
+        <h2>Project Overview</h2>
+        <p class="body-copy">Noor Code Review Tiny v1.0 is a Transformer encoder (2,598,150 parameters; 4 pre-norm blocks, d_model 192, 6 heads) trained from scratch — random initialization, no pretrained weights, vocabulary from its own training split. Training data is original synthetic Python snippets generated for this project under CC0 (no third-party code): 12,600 train / 2,700 validation / 2,700 test, balanced across the six classes, with identifier names in validation/test never appearing in training. The best-validation checkpoint was saved, hashed and reload-verified before the test set was evaluated once.</p>
+        <div class="tags"><span>Code Review</span><span>From Scratch</span><span>Hugging Face</span></div>
+      </article>
+      <article class="hero-panel content-card">
+        <h2>Highlights and honest limits</h2>
+        <ul class="bullet-list">
+          <li>Built from scratch: 2,598,150 parameters, code-aware tokenizer, 4,096-token vocabulary.</li>
+          <li>Synthetic held-out test accuracy 1.0000 and macro-F1 1.0000 — on synthetic data only.</li>
+          <li>This is a synthetic teaching benchmark, not a production code reviewer: real code mixes several issues at once and depends on project context. Do not use it as a security scanner.</li>
+          <li>Published on Hugging Face on 28 December 2026 — his 13th from-scratch model, first of the Code Review series (Tiny, Small, Medium, Large, Super Large, Master).</li>
+        </ul>
+      </article>
+    </section>
+    </main>
+  </div>
+<script src="../project-pages.js"></script>
+</body>
+</html>
