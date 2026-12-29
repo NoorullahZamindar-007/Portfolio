@@ -242,6 +242,13 @@ dropzone.addEventListener("drop", (e) => {
   dropzone.classList.remove("dragover");
   loadFromFile(e.dataTransfer.files[0]);
 });
+// Missing the dropzone by a few pixels used to make the browser
+// navigate away to the dropped photo, replacing the demo (and its
+// already-loaded model) with the raw image. Swallow drops anywhere
+// else on the page; the dropzone handler above still runs first
+// for drops that land on it.
+window.addEventListener("dragover", (e) => { e.preventDefault(); });
+window.addEventListener("drop", (e) => { e.preventDefault(); });
 sampleFigures.forEach((fig) => {
   const selectSample = () => {
     clearSampleSelection();
