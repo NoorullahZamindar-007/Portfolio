@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://noorullahzamindar-007.github.io/Portfolio/</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://noorullahzamindar-007.github.io/Portfolio/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://noorullahzamindar-007.github.io/Portfolio/projects.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://noorullahzamindar-007.github.io/Portfolio/traffic-sign-demo/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://noorullahzamindar-007.github.io/Portfolio/projects/ai-customer-support.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
@@ -8,6 +8,7 @@
   <url><loc>https://noorullahzamindar-007.github.io/Portfolio/projects/employee-attrition-prediction.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://noorullahzamindar-007.github.io/Portfolio/projects/face-swaping-app.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://noorullahzamindar-007.github.io/Portfolio/projects/noor-code-tiny-v1.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://noorullahzamindar-007.github.io/Portfolio/projects/noor-code-review-tiny-v1.html</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://noorullahzamindar-007.github.io/Portfolio/projects/noor-digit-vision-v1.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://noorullahzamindar-007.github.io/Portfolio/projects/noor-emotion-tiny-v1.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://noorullahzamindar-007.github.io/Portfolio/projects/noor-fashion-vision-v1.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
@@ -24,6 +25,6 @@
   <url><loc>https://noorullahzamindar-007.github.io/Portfolio/projects/text-extractor-from-image.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://noorullahzamindar-007.github.io/Portfolio/projects/traffic-sign-classification.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://noorullahzamindar-007.github.io/Portfolio/projects/vehicle-detection-and-counting.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://noorullahzamindar-007.github.io/Portfolio/dari-ai.html</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://noorullahzamindar-007.github.io/Portfolio/afghanistan-ai.html</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://noorullahzamindar-007.github.io/Portfolio/dari-ai.html</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://noorullahzamindar-007.github.io/Portfolio/afghanistan-ai.html</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
 </urlset>
