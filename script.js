@@ -358,11 +358,19 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Close menu on scroll. addEventListener (not window.onscroll) so
-    // this handler composes with any other scroll listener instead of
-    // silently replacing it — or being replaced by it.
-    const handleScroll = () => {
-        setMenuOpen(false);
+    // Close menu on page scroll. addEventListener (not
+    // window.onscroll) so this handler composes with any other scroll
+    // listener instead of silently replacing it — or being replaced
+    // by it. Only the document's own scroll closes it: the open
+    // mobile menu is itself scrollable (max-height 75vh,
+    // overflow-y auto) and its scroll events reach this window
+    // listener, so scrolling a long menu on a short screen used to
+    // close it the moment the visitor tried to reach the links
+    // below the fold.
+    const handleScroll = (event) => {
+        if (!event || event.target === document || event.target === window) {
+            setMenuOpen(false);
+        }
 
         if (scrollProgress) {
             const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
