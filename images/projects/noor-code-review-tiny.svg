@@ -17,7 +17,7 @@
   </g>
   <circle cx="330" cy="330" r="26" fill="#b78eea"/>
   <text x="480" y="250" fill="#73dcff" font-size="28" font-family="Arial, sans-serif" letter-spacing="4">CODE REVIEW MODEL</text>
-  <text x="480" y="350" fill="#ffffff" font-size="42" font-weight="700" font-family="Arial, sans-serif">Noor Code Review Small v1.0</text>
+  <text x="480" y="350" fill="#ffffff" font-size="42" font-weight="700" font-family="Arial, sans-serif">Noor Code Review Tiny v1.0</text>
   <text x="480" y="418" fill="#ffffff" font-size="66" font-weight="700" font-family="Arial, sans-serif">From Scratch</text>
-  <text x="480" y="490" fill="#efe8f8" font-size="26" font-family="Arial, sans-serif">37.4M parameters, test accuracy 0.913</text>
+  <text x="480" y="490" fill="#efe8f8" font-size="26" font-family="Arial, sans-serif">2,598,150 parameters, synthetic benchmark</text>
 </svg>
